@@ -4,7 +4,7 @@ use firehose_tracer_test::{
     alice_addr, bob_addr, miner_addr, parse_firehose_block, system_address, InMemoryBuffer,
 };
 use monad_exec_events::ffi::{
-    monad_c_access_list_entry, monad_c_address, monad_c_bytes32, monad_c_eth_txn_header,
+    monad_c_access_list_entry, monad_address, monad_bytes32, monad_c_eth_txn_header,
     monad_c_eth_txn_receipt, monad_c_uint256_ne, monad_exec_account_access,
     monad_exec_account_access_list_header, monad_exec_block_start, monad_exec_block_tag,
     monad_exec_block_tag as monad_exec_block_finalized, monad_exec_txn_access_list_entry,
@@ -16,25 +16,25 @@ use monad_firehose_tracer::{FirehosePlugin, MonadConsumerPlugin};
 use firehose_tracer::pb::sf::ethereum::r#type::v2 as pbeth;
 
 // FFI helpers
-fn zero_bytes32() -> monad_c_bytes32 {
-    monad_c_bytes32 { bytes: [0u8; 32] }
+fn zero_bytes32() -> monad_bytes32 {
+    monad_bytes32 { bytes: [0u8; 32] }
 }
 fn zero_u256() -> monad_c_uint256_ne {
     monad_c_uint256_ne { limbs: [0u64; 4] }
 }
-fn zero_address() -> monad_c_address {
-    monad_c_address { bytes: [0u8; 20] }
+fn zero_address() -> monad_address {
+    monad_address { bytes: [0u8; 20] }
 }
-fn addr_to_ffi(addr: Address) -> monad_c_address {
-    monad_c_address { bytes: addr.into() }
+fn addr_to_ffi(addr: Address) -> monad_address {
+    monad_address { bytes: addr.into() }
 }
 fn u256_to_ffi(v: U256) -> monad_c_uint256_ne {
     monad_c_uint256_ne {
         limbs: v.into_limbs(),
     }
 }
-fn bytes32_to_ffi(b: B256) -> monad_c_bytes32 {
-    monad_c_bytes32 { bytes: b.into() }
+fn bytes32_to_ffi(b: B256) -> monad_bytes32 {
+    monad_bytes32 { bytes: b.into() }
 }
 
 // MonadTracerTester

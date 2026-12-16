@@ -2020,7 +2020,7 @@ dependencies = [
 [[package]]
 name = "monad-build"
 version = "0.1.0"
-source = "git+https://github.com/streamingfast/monad-bft?rev=a4b69549f5547ea65e21679ea1798bd4066f06cc#a4b69549f5547ea65e21679ea1798bd4066f06cc"
+source = "git+https://github.com/streamingfast/monad?rev=3a91f3c42be67487cb67e38e506d2dc944269b8b#3a91f3c42be67487cb67e38e506d2dc944269b8b"
 dependencies = [
  "bindgen",
  "cargo_metadata",
@@ -2031,7 +2031,7 @@ dependencies = [
 [[package]]
 name = "monad-event-ring"
 version = "0.1.0"
-source = "git+https://github.com/streamingfast/monad-bft?rev=a4b69549f5547ea65e21679ea1798bd4066f06cc#a4b69549f5547ea65e21679ea1798bd4066f06cc"
+source = "git+https://github.com/streamingfast/monad?rev=3a91f3c42be67487cb67e38e506d2dc944269b8b#3a91f3c42be67487cb67e38e506d2dc944269b8b"
 dependencies = [
  "build-rs",
  "libc",
@@ -2041,7 +2041,7 @@ dependencies = [
 [[package]]
 name = "monad-exec-events"
 version = "0.1.0"
-source = "git+https://github.com/streamingfast/monad-bft?rev=a4b69549f5547ea65e21679ea1798bd4066f06cc#a4b69549f5547ea65e21679ea1798bd4066f06cc"
+source = "git+https://github.com/streamingfast/monad?rev=3a91f3c42be67487cb67e38e506d2dc944269b8b#3a91f3c42be67487cb67e38e506d2dc944269b8b"
 dependencies = [
  "hex",
  "itertools 0.10.5",
@@ -2054,7 +2054,7 @@ dependencies = [
 
 [[package]]
 name = "monad-firehose-tracer"
-version = "0.16.6"
+version = "0.17.1"
 dependencies = [
  "alloy-primitives",
  "base64 0.22.1",
