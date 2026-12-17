@@ -438,7 +438,7 @@ impl FirehosePlugin {
                         ),
                         address: alloy_primitives::Address::from(e.address.bytes),
                         nonce: e.nonce,
-                        v: e.y_parity as u32,
+                        v: u32::from(e.y_parity),
                         r: B256::from(alloy_primitives::U256::from_limbs(e.r.limbs).to_be_bytes()),
                         s: B256::from(alloy_primitives::U256::from_limbs(e.s.limbs).to_be_bytes()),
                     });
