@@ -31,7 +31,7 @@ crates=(monad-exec-events monad-event-ring)
 
 # Extra submodules the crates' build scripts need, as "<repo dir>:<submodule path>"
 # where <repo dir> is relative to the checkout root ("" for the root repository,
-# "monad-execution" for a submodule's own submodule). Determined empirically: add
+# e.g. a submodule's own submodule). Determined empirically: add
 # an entry when a build fails because of a missing one.
 extra_submodules=()
 
@@ -84,7 +84,7 @@ else
   git -C "$checkout" fetch -q --depth 1 origin "$rev"
   git -C "$checkout" checkout -q FETCH_HEAD
 
-  # Crates may live in a (single, non-recursive) submodule, e.g. monad-bft/monad-execution.
+  # Crates may live in a (single, non-recursive) submodule, e.g. the former monad-bft/monad-execution layout.
   if ! find_crates; then
     echo "Crates not in main tree, initializing top-level submodules (non-recursive)"
     git -C "$checkout" submodule update --init --depth 1
