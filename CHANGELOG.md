@@ -17,6 +17,7 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 * Bump Monad BFT / execution event crates to streamingfast/monad-bft **`v0.16.6-fh3.1`**, pinned by commit.
 * Tracks Monad execution Firehose fork `v0.16.6-fh3.1`. `monad-exec-events` public API unchanged for this bump.
+* Speed up builds with `scripts/fetch-monad-deps.sh`, which shallow clones the pinned Monad revision without the heavy nested submodules (e.g. `ethereum/tests`) Cargo would otherwise fetch, and patches `monad-exec-events` / `monad-event-ring` to it through a generated, gitignored `.cargo/config.toml`. The release workflow now uses it and caches `.monad-deps` per revision. Plain `cargo build` still works unchanged.
 
 ### Security
 
