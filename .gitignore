@@ -7,3 +7,4 @@
 /dist
 /target
 /.cargo
+/.monad-deps

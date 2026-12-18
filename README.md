@@ -8,6 +8,19 @@ A Monad execution tracer that produces [Firehose](https://firehose.streamingfast
 cargo build --release
 ```
 
+### Faster builds (skip heavy git submodules)
+
+Cargo clones the Monad git dependency with all its submodules, recursively (including the huge `ethereum/tests`), which the `monad-exec-events` and `monad-event-ring` crates don't need. To avoid it:
+
+```bash
+scripts/fetch-monad-deps.sh
+cargo build --release
+```
+
+The script reads the git URL and revision from `Cargo.toml`, makes a shallow checkout in `.monad-deps/<rev>` (gitignored) with only the submodule holding the crates, and writes a gitignored `.cargo/config.toml` with a `[patch]` pointing to it. Re-run it after bumping the Monad revision, it is a no-op when already prepared. To go back to Cargo's own fetch, delete `.cargo/config.toml`.
+
+Note that the patch makes Cargo drop the `source` of the three Monad packages in `Cargo.lock`, so `--locked` fails while it is active and the lock file shows as modified; don't commit that change (`git checkout Cargo.lock`).
+
 ### Mac OS X Prerequisites
 
 Requires a recent LLVM version. The one that comes from stock OSX is often outdated:
@@ -30,6 +43,8 @@ export CC="${llvm_path}/bin/clang"
 export CXX="${llvm_path}/bin/clang++"
 export LLVM_CONFIG_PATH="${llvm_path}/bin/llvm-config"
 ```
+
+On macOS, the Monad event ring links against `monad_event_os_compat`, a stub of which is provided in `vendor/macos-stubs`, add it to the library path too: `path_add LIBRARY_PATH "$PWD/vendor/macos-stubs"`.
 
 ## Testing
 

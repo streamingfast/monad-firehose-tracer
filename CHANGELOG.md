@@ -3,6 +3,12 @@
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this
 project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## Unreleased
+
+### Changed
+
+* Speed up builds with `scripts/fetch-monad-deps.sh`, which shallow clones the pinned Monad revision without the heavy nested submodules (e.g. `ethereum/tests`) Cargo would otherwise fetch, and patches `monad-exec-events` / `monad-event-ring` to it through a generated, gitignored `.cargo/config.toml`. The release workflow now uses it and caches `.monad-deps` per revision. Plain `cargo build` still works unchanged.
+
 ## v0.17.1-fh3.1
 
 ### Changed

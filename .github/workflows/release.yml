@@ -56,6 +56,20 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-cargo-
 
+      # Shallow checkout of the Monad crates without the heavy submodules Cargo would otherwise fetch
+      - name: Resolve Monad revision
+        id: monad
+        run: echo "rev=$(scripts/fetch-monad-deps.sh --print-rev)" >> "$GITHUB_OUTPUT"
+
+      - name: Cache Monad deps
+        uses: actions/cache@v4
+        with:
+          path: .monad-deps
+          key: ${{ runner.os }}-monad-deps-${{ steps.monad.outputs.rev }}
+
+      - name: Fetch Monad deps
+        run: scripts/fetch-monad-deps.sh
+
       - name: Build binary
         env:
           CC: clang-20
